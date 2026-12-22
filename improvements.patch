@@ -1,0 +1,150 @@
+diff --git a/README.md b/README.md
+new file mode 100644
+--- /dev/null
++++ b/README.md
+@@ -0,0 +1,9 @@
++# Maarij Khan portfolio
++
++The source for https://maarij-khan.github.io, built with React, Vite and Framer Motion.
++
++- Edit projects, services and FAQs in `src/data.js`
++- Add screenshots to `public/shots`
++- Run it locally with `npm install`, then `npm run dev`
++
++Every change to `main` is published automatically.
+diff --git a/index.html b/index.html
+--- a/index.html
++++ b/index.html
+@@ -6,2 +6,10 @@
+-<meta name="claude:viewport-fit-sides" content="cover">
+-<title>Maarij Khan Portfolio</title>
++<meta name="theme-color" content="#0b0a0d">
++<title>Maarij Khan | Senior UI/UX & Product Designer</title>
++<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ff4141'/%3E%3Cpath d='M8 24V8h4l4 8 4-8h4v16h-4v-9l-4 8-4-8v9z' fill='%231a0606'/%3E%3C/svg%3E">
++<link rel="canonical" href="https://maarij-khan.github.io/">
++<meta property="og:type" content="website">
++<meta property="og:url" content="https://maarij-khan.github.io/">
++<meta property="og:title" content="Maarij Khan | Senior UI/UX & Product Designer">
++<meta property="og:description" content="Web apps, dashboards, SaaS products and mobile apps, designed and ready for developers.">
++<meta property="og:image" content="https://maarij-khan.github.io/maarij.png">
++<meta name="twitter:card" content="summary">
+diff --git a/package.json b/package.json
+--- a/package.json
++++ b/package.json
+@@ -7 +7,2 @@
+-    "test": "echo \"Error: no test specified\" && exit 1"
++    "dev": "vite",
++    "build": "vite build"
+diff --git a/public/404.html b/public/404.html
+new file mode 100644
+--- /dev/null
++++ b/public/404.html
+@@ -0,0 +1,5 @@
++<!doctype html>
++<meta charset="utf-8">
++<title>Page not found | Maarij Khan</title>
++<meta http-equiv="refresh" content="0; url=/">
++<a href="/">Go to Maarij Khan's portfolio</a>
+diff --git a/src/App.jsx b/src/App.jsx
+--- a/src/App.jsx
++++ b/src/App.jsx
+@@ -4 +4,2 @@ import Lenis from 'lenis'
+-import { Swarm, Inspector, Dock } from './components/Overlays'
++import { projects } from './data'
++import { swarm, Swarm, Inspector, Dock } from './components/Overlays'
+@@ -15,0 +17,9 @@ const parse = () => {
++const NAME = 'Maarij Khan'
++const TITLES = { work: 'Case Studies', projects: 'Projects', services: 'Services', process: 'Process', reviews: 'Reviews' }
++const titleFor = r => {
++  const t = TITLES[r] || projects.find(p => 'project-' + p.id === r)?.name
++  return t ? `${t} | ${NAME}` : `${NAME} | Senior UI/UX & Product Designer`
++}
++/* The intro plays once per visit, and never in front of a shared project link */
++const introSeen = () => { try { return sessionStorage.getItem('intro') === '1' } catch { return false } }
++
+@@ -21,2 +31,3 @@ export default function App() {
+-  const [play, setPlay] = useState(reduce)       // hero animations
+-  const [loading, setLoading] = useState(!reduce)
++  const [skip] = useState(() => reduce || introSeen() || parse() !== 'home')
++  const [play, setPlay] = useState(skip)       // hero animations
++  const [loading, setLoading] = useState(!skip)
+@@ -28,0 +40,3 @@ export default function App() {
++  useEffect(() => { if (skip) swarm.mode = 'free' }, [])
++  useEffect(() => { document.title = titleFor(shown) }, [shown])
++
+@@ -85 +99 @@ export default function App() {
+-      {loading && <Loader key={intro} run onReveal={() => setPlay(true)} onDone={() => setLoading(false)} />}
++      {loading && <Loader key={intro} run onReveal={() => setPlay(true)} onDone={() => { setLoading(false); try { sessionStorage.setItem('intro', '1') } catch {} }} />}
+diff --git a/src/components/Bits.jsx b/src/components/Bits.jsx
+--- a/src/components/Bits.jsx
++++ b/src/components/Bits.jsx
+@@ -23,0 +24 @@ export function Split({ text, as = 'h2', className, delay = 0, play, ...rest })
++  const star = words.findIndex(w => w.startsWith('*'))   // highlight from * to the end
+@@ -31 +32 @@ export function Split({ text, as = 'h2', className, delay = 0, play, ...rest })
+-            {w.startsWith('*') ? <em>{w.slice(1)}</em> : w}
++            {star >= 0 && i >= star ? <em>{w.replace('*', '')}</em> : w}
+@@ -75,0 +77,5 @@ export function Menu({ open, onClose }) {
++  useEffect(() => {
++    if (!open) return
++    const key = e => e.key === 'Escape' && onClose()
++    addEventListener('keydown', key); return () => removeEventListener('keydown', key)
++  }, [open])
+@@ -102,4 +108,4 @@ export function Loader({ run, onReveal, onDone }) {
+-    const c = animate(0, 100, { duration: 2.4, ease: [0.45, 0, 0.2, 1], onUpdate: v => setN(Math.round(v)) })
+-    const t1 = setTimeout(() => { setPhase('open'); swarm.mode = 'burst'; onReveal?.() }, 2650)
+-    const t2 = setTimeout(() => { swarm.mode = 'free' }, 3300)
+-    const t3 = setTimeout(() => { setPhase('done'); onDone?.() }, 3700)
++    const c = animate(0, 100, { duration: 1.2, ease: [0.45, 0, 0.2, 1], onUpdate: v => setN(Math.round(v)) })
++    const t1 = setTimeout(() => { setPhase('open'); swarm.mode = 'burst'; onReveal?.() }, 1350)
++    const t2 = setTimeout(() => { swarm.mode = 'free' }, 1900)
++    const t3 = setTimeout(() => { setPhase('done'); onDone?.() }, 2400)
+diff --git a/src/pages/Home.jsx b/src/pages/Home.jsx
+--- a/src/pages/Home.jsx
++++ b/src/pages/Home.jsx
+@@ -93 +93 @@ function Accordion() {
+-        <motion.div key={s.id} layout className={'acc-item' + (open === i ? ' on' : '')} onClick={() => setOpen(i)} onKeyDown={e => (e.key === 'Enter' || e.key === ' ') && setOpen(i)} role="button" tabIndex={0} aria-expanded={open === i} data-inspect={'Service · ' + s.name}>
++        <motion.div key={s.id} layout className={'acc-item' + (open === i ? ' on' : '')} onClick={() => setOpen(i)} onKeyDown={e => { if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); setOpen(i) } }} role="button" tabIndex={0} aria-expanded={open === i} data-inspect={'Service · ' + s.name}>
+diff --git a/src/pages/Pages.jsx b/src/pages/Pages.jsx
+--- a/src/pages/Pages.jsx
++++ b/src/pages/Pages.jsx
+@@ -1 +1 @@
+-import { useEffect, useMemo, useState } from 'react'
++import { useEffect, useMemo, useRef, useState } from 'react'
+@@ -95 +95 @@ export function CaseStudy({ id }) {
+-          <Idx n={1} total={3} name="OVERVIEW" />
++          <Idx n={1} total={2} name="OVERVIEW" />
+@@ -107 +107 @@ export function CaseStudy({ id }) {
+-          <Idx n={2} total={3} name="SCREENS" />
++          <Idx n={2} total={2} name="SCREENS" />
+@@ -134,0 +135,2 @@ function Modal({ list, index, onClose, setIndex }) {
++  const close = useRef(null)
++  useEffect(() => { const from = document.activeElement; close.current?.focus(); return () => from?.focus?.({ preventScroll: true }) }, [])
+@@ -154 +156 @@ function Modal({ list, index, onClose, setIndex }) {
+-          <button className="x" type="button" onClick={onClose} aria-label="Close">✕</button>
++          <button ref={close} className="x" type="button" onClick={onClose} aria-label="Close">✕</button>
+@@ -335,14 +336,0 @@ export function Reviews() {
+-        <section className="sec">
+-          <Idx n={1} total={1} name="TESTIMONIALS" />
+-          <Split className="h2" text="In Their *Words" />
+-          <p className="sub">Selected client reviews will be shown here.</p>
+-          <div className="qual">
+-            {[1, 2, 3].map(i => (
+-              <Reveal key={i} className="slot" delay={i * .08}>
+-                <span className="stars">★★★★★</span>
+-                <span className="mono">Review slot {String(i).padStart(2, '0')}</span>
+-                <p>Client review from Upwork goes here.</p>
+-              </Reveal>
+-            ))}
+-          </div>
+-        </section>
+diff --git a/src/styles.css b/src/styles.css
+--- a/src/styles.css
++++ b/src/styles.css
+@@ -472,0 +473,7 @@ footer.foot{margin-top:90px;border-top:1px solid var(--line);padding-block:40px
++
++/* Hover tools do nothing on touch screens */
++@media (hover:none){.dock .dbtn[aria-pressed]{display:none}}
++@media (max-width:760px){.word{margin-bottom:8px}}
++/* Room for the full height of the outlined letters */
++.word,.ptitle{padding-top:.1em}
++.ptitle>span{padding-top:.1em;margin-top:-.1em}
