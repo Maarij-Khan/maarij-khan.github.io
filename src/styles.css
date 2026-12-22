@@ -477,3 +477,5 @@ footer.foot{margin-top:90px;border-top:1px solid var(--line);padding-block:40px 
 /* Room for the full height of the outlined letters */
 .word,.ptitle{padding-top:.1em}
 .ptitle>span{padding-top:.1em;margin-top:-.1em}
+/* An odd number of case studies: the first one spans the full row */
+@media (min-width:761px){.cs-grid>:first-child:nth-last-child(odd){grid-column:1/-1}.cs-grid>:first-child:nth-last-child(odd) .cs-img{aspect-ratio:21/9}}

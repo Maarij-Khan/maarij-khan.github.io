@@ -45,7 +45,7 @@ export function Work() {
                   <div className="meta">
                     <div><b>{p.type}</b><span className="mono">Project type</span></div>
                     <div><b>{p.platform}</b><span className="mono">Platform</span></div>
-                    <div><b>Figma</b><span className="mono">Tool</span></div>
+                    <div><b>{p.tool || 'Figma'}</b><span className="mono">Tool</span></div>
                   </div>
                   <span className="btn primary sm" style={{ alignSelf: 'flex-start' }}>Read case study <span className="arr">→</span></span>
                 </div>
@@ -76,7 +76,7 @@ export function CaseStudy({ id }) {
         <motion.div className="phead-row" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .35, duration: .8, ease: easeOut }}>
           <p>{p.tagline}</p>
           <div className="ctas" style={{ marginTop: 0 }}>
-            <a className="btn primary" href={p.proto} target="_blank" rel="noopener">{p.protoLabel || 'View prototype'} <span className="arr">↗</span></a>
+            {p.proto && <a className="btn primary" href={p.proto} target="_blank" rel="noopener">{p.protoLabel || 'View prototype'} <span className="arr">↗</span></a>}
             <Hire className="btn">Start a similar project</Hire>
           </div>
         </motion.div>
@@ -111,10 +111,10 @@ export function CaseStudy({ id }) {
               <Reveal key={src} className="g" y={60}><img src={src} alt={`${p.name} screen ${k + 2}`} loading="lazy" /></Reveal>
             ))}
           </div>
-          <Reveal className="proto-band">
+          {p.proto && <Reveal className="proto-band">
             <div><span className="mono red">{p.protoLabel ? 'All screens' : 'Live Figma prototype'}</span><h3>{p.protoLabel ? `See every ${p.name} screen` : `Click through the full ${p.name} design`}</h3></div>
             <div className="ctas" style={{ marginTop: 0 }}><a className="btn primary" href={p.proto} target="_blank" rel="noopener">{p.protoLabel || 'Open prototype'} <span className="arr">↗</span></a><Hire className="btn">Hire me</Hire></div>
-          </Reveal>
+          </Reveal>}
         </section>
 
         <a className="next" href={'#project-' + next.id} data-inspect="Next project">
@@ -164,7 +164,7 @@ function Modal({ list, index, onClose, setIndex }) {
             <div><span className="mono">Type</span><b style={{ fontWeight: 600 }}>{p.type} · {p.platform}</b></div>
           </div>
           <div className="m-actions">
-            <a className="btn primary" href={p.proto} target="_blank" rel="noopener">{p.protoLabel || 'Open Figma prototype'} <span className="arr">↗</span></a>
+            {p.proto && <a className="btn primary" href={p.proto} target="_blank" rel="noopener">{p.protoLabel || 'Open Figma prototype'} <span className="arr">↗</span></a>}
             <a className="btn" href={'#project-' + p.id} onClick={onClose}>Full project page <span className="arr">→</span></a>
             <Hire className="btn">Start a similar project</Hire>
             <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
@@ -208,7 +208,7 @@ export function Projects({ lenis }) {
                       <div className="tl">{p.short}</div>
                       <p>{p.tagline}</p>
                       <div className="chips">{[p.type, p.industry, ...p.scope.slice(0, 2)].map(s => <span key={s} className="chip">{s}</span>)}</div>
-                      <div className="ctas" style={{ marginTop: 8 }}><button className="btn primary sm" type="button" onClick={() => setOpen(i)}>View project <span className="arr">↗</span></button><a className="btn sm" href={p.proto} target="_blank" rel="noopener">{p.protoLabel ? 'Screens' : 'Prototype'} <span className="arr">↗</span></a></div>
+                      <div className="ctas" style={{ marginTop: 8 }}><button className="btn primary sm" type="button" onClick={() => setOpen(i)}>View project <span className="arr">↗</span></button>{p.proto && <a className="btn sm" href={p.proto} target="_blank" rel="noopener">{p.protoLabel ? 'Screens' : 'Prototype'} <span className="arr">↗</span></a>}</div>
                     </Reveal>
                     <Reveal className="qp-imgs" delay={.1} onClick={() => setOpen(i)}>
                       {shots(p).slice(0, 3).map((s, j) => <div key={s} className="im"><img src={s} alt={j ? '' : p.name + ' preview'} loading="lazy" /></div>)}

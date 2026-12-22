@@ -6,6 +6,16 @@ const F = 'Figma prototype'
 /* n = number of screenshots in shots/<id>-<k>.jpg */
 export const projects = [
   {
+    id: 'haniele', name: 'Haniele', short: 'Invoicing & business suite', type: 'Web App', platform: 'Desktop web', featured: true, n: 5, tool: 'Next.js',
+    industry: 'Medical supplies · Operations', industryList: ['Medical supplies', 'Invoicing', 'Operations'],
+    scope: ['Web app UI', 'Invoice & letter editors', 'Roles & permissions', 'Working product'],
+    tagline: 'One place for a medical supplies company to manage products, customers, orders, invoices and letters.',
+    headline: 'From paper invoices to *one clear system',
+    desc: 'Haniele Business Suite takes a company from paper invoices to a working web app. Staff pick a customer and products, see exactly what will print, and issue the invoice in a few steps.',
+    desc2: 'Orders turn into invoices in one click, letters share the same letterhead, and owners decide what each role can see and do. Screens show sample data.',
+    challenge: 'Invoices have to be right the first time. The app needed to be quick for daily work while keeping numbers unique, records safe and every change traceable.'
+  },
+  {
     id: 'crystal-management', name: 'Crystal', short: 'Event management software', type: 'Web App', platform: 'Desktop web', featured: true, n: 6,
     industry: 'Events · SaaS', industryList: ['Event management', 'Conferences', 'SaaS'],
     scope: ['Web app UI', 'Admin dashboard', 'Data tables & forms', 'Clickable prototype'],
