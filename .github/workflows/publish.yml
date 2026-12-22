@@ -1,0 +1,44 @@
+name: Publish site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+    steps:
+      - uses: actions/checkout@v4
+      - name: Import the portfolio project
+        run: |
+          mkdir "$RUNNER_TEMP/src"
+          unzip -q maarij-portfolio-react.zip -d "$RUNNER_TEMP/src"
+          (cd "$RUNNER_TEMP/src" && git apply --unidiff-zero "$GITHUB_WORKSPACE/improvements.patch")
+          git rm -q maarij-portfolio-react.zip improvements.patch
+          cp -a "$RUNNER_TEMP/src/." .
+          printf 'node_modules\ndist\n' > .gitignore
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -qm "Add portfolio source"
+          git push
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm run build
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+      - uses: actions/deploy-pages@v4
