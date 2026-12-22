@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -20,6 +20,46 @@ jobs:
       name: github-pages
     steps:
       - uses: actions/checkout@v4
+      - name: Add the Haniele case study
+        run: |
+          python3 - <<'PYEOF'
+          import re
+          f='src/data.js'; s=open(f).read()
+          s=s.replace("export const projects = [\n","""export const projects = [
+            {
+              id: 'haniele', name: 'Haniele', short: 'Invoicing & business suite', type: 'Web App', platform: 'Desktop web', featured: true, n: 5, tool: 'Next.js',
+              industry: 'Medical supplies · Operations', industryList: ['Medical supplies', 'Invoicing', 'Operations'],
+              scope: ['Web app UI', 'Invoice & letter editors', 'Roles & permissions', 'Working product'],
+              tagline: 'One place for a medical supplies company to manage products, customers, orders, invoices and letters.',
+              headline: 'From paper invoices to *one clear system',
+              desc: 'Haniele Business Suite takes a company from paper invoices to a working web app. Staff pick a customer and products, see exactly what will print, and issue the invoice in a few steps.',
+              desc2: 'Orders turn into invoices in one click, letters share the same letterhead, and owners decide what each role can see and do. Screens show sample data.',
+              challenge: 'Invoices have to be right the first time. The app needed to be quick for daily work while keeping numbers unique, records safe and every change traceable.'
+            },
+          """,1); open(f,'w').write(s)
+          f='src/pages/Pages.jsx'; s=open(f).read()
+          s=s.replace("<div><b>Figma</b><span","<div><b>{p.tool || 'Figma'}</b><span")
+          s=re.sub(r'(<a className="btn(?: primary| sm)" href=\{p\.proto\}.*?</a>)',r'{p.proto && \1}',s)
+          a=s.index('<Reveal className="proto-band">'); b=s.index('</Reveal>',a)+9
+          k=re.sub(r'\{p\.proto && (<a .*?</a>)\}',r'\1',s[a:b])
+          s=s[:a]+'{p.proto && '+k+'}'+s[b:]; open(f,'w').write(s)
+          open('src/styles.css','a').write("/* An odd number of case studies: the first one spans the full row */\n@media (min-width:761px){.cs-grid>:first-child:nth-last-child(odd){grid-column:1/-1}.cs-grid>:first-child:nth-last-child(odd) .cs-img{aspect-ratio:21/9}}\n")
+          PYEOF
+          sha256sum -c - <<'SUMS'
+          acf107cea2ec653f4a139fa2ea25744659f1e67ba51a30cf9ae166bf5ff9c3ee  src/data.js
+          4d3ee048bb2c3679cddf58eccb6dbdb982dfefe107b974ca8b7c9167bf5dc41a  src/pages/Pages.jsx
+          63a9e17b365ee586dbb36a592ce6a3bd7d57d124a9a5bb84c75a2a4973e5400c  src/styles.css
+          SUMS
+          cd public/shots
+          unzip -oq haniele-screens.zip 'haniele-[1-5].jpg'
+          for i in 1 2 3 4 5; do test -s haniele-$i.jpg; done
+          git rm -q haniele-screens.zip
+          cd ../..
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -qm "Add Haniele case study"
+          git push
       - uses: actions/setup-node@v4
         with:
           node-version: 22
