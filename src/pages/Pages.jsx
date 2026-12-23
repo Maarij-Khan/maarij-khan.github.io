@@ -154,7 +154,7 @@ function Modal({ list, index, onClose, setIndex }) {
         </div>
         <div className="m-right">
           <button ref={close} className="x" type="button" onClick={onClose} aria-label="Close">✕</button>
-          <span className="chip" style={{ alignSelf: 'flex-start' }}><span className="dot" style={{ background: 'var(--red)', boxShadow: 'none' }} />Project · {String(index + 1).padStart(2, '0')} / {String(list.length).padStart(2, '0')}</span>
+          <span className="chip" style={{ alignSelf: 'flex-start' }}><span className="dot" style={{ background: 'var(--accent-t)', boxShadow: 'none' }} />Project · {String(index + 1).padStart(2, '0')} / {String(list.length).padStart(2, '0')}</span>
           <h3>{p.name}</h3>
           <div className="tl">{p.short}</div>
           <p>{p.tagline}</p>
