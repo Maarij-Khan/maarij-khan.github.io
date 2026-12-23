@@ -32,10 +32,9 @@ function Hero({ play }) {
           </motion.div>
         </div>
         <motion.div className="portrait" style={{ y: photoY }}>
-          <motion.div className="photo" data-inspect="Portrait" initial={{ clipPath: 'inset(100% 0 0 0)' }} animate={play ? { clipPath: 'inset(0% 0 0 0)' } : {}} transition={{ duration: 1.2, delay: .35, ease }}>
-            <motion.img src="maarij.png" alt="Maarij Khan" initial={{ scale: 1.3 }} animate={play ? { scale: 1 } : {}} transition={{ duration: 1.6, delay: .35, ease: easeOut }} style={{ x: '-50%', transformOrigin: 'bottom center' }} />
+          <motion.div className="photo" data-inspect="Portrait" initial={{ opacity: 0, y: 40 }} animate={play ? { opacity: 1, y: 0 } : {}} transition={{ duration: 1, delay: .35, ease }}>
+            <motion.img src="maarij.png" alt="Maarij Khan" initial={{ scale: 1.08 }} animate={play ? { scale: 1 } : {}} transition={{ duration: 1.6, delay: .35, ease: easeOut }} style={{ x: '-50%', transformOrigin: 'bottom center' }} />
           </motion.div>
-          <motion.div className="sel" initial={{ opacity: 0, scale: 1.08 }} animate={play ? { opacity: 1, scale: 1 } : {}} transition={{ duration: .6, delay: 1.3, ease: easeOut }}><i /><i /><i /><i /></motion.div>
           <motion.div className="sel-tag mono" initial={{ opacity: 0, y: 10, x: '-50%' }} animate={play ? { opacity: 1, y: 0, x: '-50%' } : {}} transition={{ delay: 1.5 }}><span className="dot" />Designer status: active</motion.div>
         </motion.div>
         <aside className="side">
@@ -117,7 +116,7 @@ function Orbit() {
         {pts.map((p, i) => (
           <g key={i}>
             <line x1="50" y1="50" x2={p.x} y2={p.y} stroke="var(--line-2)" strokeWidth="1" vectorEffect="non-scaling-stroke" />
-            <motion.circle r=".7" fill="var(--red)" initial={{ cx: 50, cy: 50 }} animate={{ cx: [50, p.x], cy: [50, p.y], opacity: [0, 1, 0] }} transition={{ duration: 2.2, repeat: Infinity, delay: i * .35, ease: 'easeInOut' }} />
+            <motion.circle r=".7" fill="var(--accent-t)" initial={{ cx: 50, cy: 50 }} animate={{ cx: [50, p.x], cy: [50, p.y], opacity: [0, 1, 0] }} transition={{ duration: 2.2, repeat: Infinity, delay: i * .35, ease: 'easeInOut' }} />
           </g>
         ))}
       </svg>
