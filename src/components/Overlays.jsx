@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { UPWORK } from '../data'
 
-const COLORS = ["#ff4141","#3e8cff","#35d07f","#ffb02e","#b26bff","#ff6bcb","#2fd3e0","#f2eef0","#ff7a3d","#7cff6b","#6b8bff","#ffd84d"]
+const COLORS = ["#a21df6","#d9c8ff","#7a4dff","#ff6bcb","#b862ff","#f4f0fa","#6b8bff","#e04dff","#8f7bff","#ff9be0","#c79bff","#5cc8ff"]
 
 /* Shared swarm state so the loader can pull cursors to the centre */
 export const swarm = { mode: 'load' }
@@ -22,7 +22,7 @@ export function Swarm({ reduce }) {
     const arrow = (x, y, c, a) => {
       ctx.save(); ctx.translate(x, y); ctx.rotate(a); ctx.beginPath()
       ctx.moveTo(0, 0); ctx.lineTo(0, 15); ctx.lineTo(4, 11.5); ctx.lineTo(7, 18); ctx.lineTo(9.5, 17); ctx.lineTo(6.6, 10.6); ctx.lineTo(11.5, 10.6); ctx.closePath()
-      ctx.fillStyle = c; ctx.fill(); ctx.lineWidth = 1.2; ctx.strokeStyle = '#0b0a0d'; ctx.stroke(); ctx.restore()
+      ctx.fillStyle = c; ctx.fill(); ctx.lineWidth = 1.2; ctx.strokeStyle = '#000000'; ctx.stroke(); ctx.restore()
     }
     let fpsT = performance.now(), frames = 0
     const tick = now => {
