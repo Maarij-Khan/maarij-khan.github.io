@@ -348,7 +348,7 @@ blockquote{margin:8px 0 0;padding:4px 0 4px 18px;border-left:3px solid var(--red
 .orbit{position:relative;height:520px;margin-top:20px}
 .orbit svg{position:absolute;inset:0;width:100%;height:100%}
 .orbit .core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:150px;height:150px;border-radius:50%;background:var(--red);overflow:hidden;border:3px solid var(--bg);box-shadow:0 0 0 1.5px var(--blue),0 0 80px rgba(255,65,65,.35)}
-.orbit .core img{position:absolute;left:50%;bottom:-6px;width:118%;max-width:none;transform:translateX(-50%)}
+.orbit .core img{position:absolute;left:50%;bottom:-4%;width:92%;max-width:none;transform:translateX(-50%)}
 .orbit .core-lbl{position:absolute;left:50%;top:calc(50% + 92px);transform:translateX(-50%);background:var(--bg);border:1px solid var(--line);padding:5px 10px;border-radius:5px;white-space:nowrap}
 .tnode{position:absolute;transform:translate(-50%,-50%);display:grid;justify-items:center;gap:6px}
 .tnode .ic{width:56px;height:56px;border-radius:12px;display:grid;place-items:center;font:800 17px var(--f-body);border:1px solid rgba(255,255,255,.08);box-shadow:0 10px 30px rgba(0,0,0,.4)}
